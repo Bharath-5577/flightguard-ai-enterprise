@@ -24,7 +24,8 @@ LOCAL_ORIGINS = {
 def require_admin(request: Request, token: str | None):
     origin = request.headers.get("origin")
 
-    if origin not in ALLOWED_ORIGINS:
+    same_site_read = origin is None and request.method in {"GET", "HEAD"}
+    if not same_site_read and origin not in ALLOWED_ORIGINS:
         raise HTTPException(403, "Invalid origin.")
 
     if origin in LOCAL_ORIGINS:
