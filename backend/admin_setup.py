@@ -9,14 +9,9 @@ from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from backend.auth import connect_db, hash_password, init_db
+from backend.auth_routes import require_same_origin
 
 router = APIRouter(prefix="/api/admin/setup", tags=["Admin Setup"])
-
-ALLOWED_ORIGINS = {
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-}
-
 
 class AdminSetupRequest(BaseModel):
     name: str = Field(min_length=2, max_length=100)
@@ -39,8 +34,7 @@ def setup_status():
 
 @router.post("/create", status_code=201)
 def create_initial_admin(data: AdminSetupRequest, request: Request):
-    if request.headers.get("origin") not in ALLOWED_ORIGINS:
-        raise HTTPException(403, "Invalid request origin.")
+    require_same_origin(request)
 
     expected_code = os.environ.get("FLIGHTGUARD_ADMIN_SETUP_CODE", "")
 
