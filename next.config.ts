@@ -6,7 +6,10 @@ const useHostedProxy = process.env.NEXT_PUBLIC_API_URL === flightguardHostedApi;
 
 const nextConfig: NextConfig = {
   ...(useHostedProxy ? {
-    env: { NEXT_PUBLIC_API_URL: flightguardHostedWeb },
+    env: {
+      NEXT_PUBLIC_API_URL: flightguardHostedWeb,
+      FLIGHTGUARD_SERVER_API_URL: flightguardHostedApi,
+    },
     async rewrites() {
       return [{
         source: "/api/:path*",

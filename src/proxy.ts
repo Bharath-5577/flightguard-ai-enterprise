@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const BACKEND = "http://127.0.0.1:8000";
+const BACKEND =
+  process.env.FLIGHTGUARD_SERVER_API_URL || "http://127.0.0.1:8000";
 
 export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
